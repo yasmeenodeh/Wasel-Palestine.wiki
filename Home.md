@@ -1,29 +1,54 @@
 # Wasel Palestine
 
 ## System Overview
-Wasel Palestine is an API-centric smart mobility platform designed to support Palestinians in navigating daily mobility challenges through structured, reliable, and up-to-date mobility intelligence.
 
-The system focuses exclusively on backend engineering and exposes its functionality through versioned REST APIs that can be consumed by mobile applications, web dashboards, or third-party systems.
+Wasel Palestine is an API-centric smart mobility platform designed to support Palestinians in navigating daily mobility challenges through structured, reliable, and up-to-date mobility intelligence. The system focuses on backend engineering only and exposes its functionality through versioned REST APIs that can be consumed by mobile applications, web dashboards, or third-party systems.
 
----
-
-## Platform Capabilities
 The platform aggregates and manages:
 
-- Checkpoints and checkpoint status history  
-- Road incidents and incident lifecycle management  
-- Crowdsourced citizen reports with moderation, trust scoring, image analysis, and gamification  
-- Route estimation and mobility intelligence  
-- Alerts and regional notifications  
-- External routing, geolocation, and weather intelligence  
+- checkpoints and checkpoint status history
+- road incidents and incident lifecycle management
+- crowdsourced citizen reports with moderation, trust scoring, image analysis, and gamification
+- route estimation and mobility intelligence
+- alerts and regional notifications
+- external routing, geolocation, and weather intelligence
 
----
+Core stack:
 
-## Core Technology Stack
+- `NestJS`
+- `TypeORM`
+- `MySQL`
+- `JWT access + refresh authentication`
+- `Docker`
+- `k6`
 
-- **Framework:** NestJS  
-- **ORM:** TypeORM  
-- **Database:** MySQL  
-- **Authentication:** JWT (Access + Refresh Tokens)  
-- **Containerization:** Docker  
-- **Performance Testing:** k6  
+## Architecture Diagram
+
+The project follows a `Modular Monolith Architecture` with internal separation by responsibility:
+
+- `application`
+- `domain`
+- `infrastructure`
+
+Main modules:
+
+- `auth`
+- `checkpoints`
+- `incidents`
+- `reports`
+- `alerts`
+- `route-estimation`
+- `external-intelligence`
+- `reference-data`
+- `audit-logs`
+
+High-level flow:
+
+```text
+Client
+  -> Versioned REST API (/api/v1)
+  -> Controllers
+  -> Application Services
+  -> Domain Services / Policies
+  -> Infrastructure Repositories / External API Clients
+  -> MySQL + External Providers
