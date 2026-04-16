@@ -6,7 +6,7 @@ The database name is:
 
 ERD image:
 
-![Database ERD](./advanced_wasel_palestine.png)
+<img width="1918" height="2706" alt="advanced_wasel_palestine" src="https://github.com/user-attachments/assets/c262751c-9e47-4776-b8ae-2c57bbcdcf7a" />
 
 Database explanation PDF:
 
