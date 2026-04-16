@@ -1,6 +1,5 @@
 # Architecture Diagram
 
-![Architecture](advanced_wasel_palestine.png)
 
 ## Overview
 The system follows a **Modular Monolith Architecture**, where the application is structured into clearly separated layers based on responsibility.
